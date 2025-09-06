@@ -18,24 +18,24 @@ metadata:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Values.deployment.name }}
+  name: echandensDeployment
   namespace : {{ .Values.namespace }}
 spec:
   selector:
     matchLabels:
-      app: mysql
+      app: echandensDeployment
   replicas: 2 # tells deployment to run 2 pods matching the template
   template:
     metadata:
       labels:
-        app: mysql
+        app: echandensDeployment
     spec:
       containers:
-        - name: mysql
-          image: mysql:latest
+        - name: echandensDeployment
+          image: {{ .Values.image.path }}
           ports:
-            - containerPort: 3306
-              name: mysql
+            - containerPort: 8081
+              name: macumba
 
 
 ---
