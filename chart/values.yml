@@ -54,3 +54,5 @@ podSecurityContext: {}
 
 namespace: echandens
 database_url:  postgres://user:password@db:5432/appdb
+
+values: values
